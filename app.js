@@ -27,18 +27,16 @@ PARADAS.forEach((p,i) => {
   b.onclick = () => verParada(i);
   pestanas.append(b);
 });
+const lugarMaps = p => `${p.nombre}, Tlajomulco de Zúñiga, Jalisco`;
+$("#rutaMaps").href = "https://www.google.com/maps/dir/?" + new URLSearchParams({
+  api:1, origin:lugarMaps(PARADAS[0]), waypoints:lugarMaps(PARADAS[1]), destination:lugarMaps(PARADAS[2])});
 function verParada(i){
   const p = PARADAS[i];
+  $("#mapa").src = `https://www.google.com/maps?q=${encodeURIComponent(lugarMaps(p))}&z=15&hl=es&output=embed`;
   [...pestanas.children].forEach((b,n)=>b.setAttribute("aria-selected", n===i));
-  document.querySelectorAll(".punto").forEach((g,n)=>g.classList.toggle("activo", n===i));
-  $("#parada").innerHTML = `<div><h3>${p.titulo}</h3><p>${p.texto}</p><p><b>Horario sugerido:</b> ${p.hora}</p></div>
+    $("#parada").innerHTML = `<div><h3>${p.titulo}</h3><p>${p.texto}</p><p><b>Horario sugerido:</b> ${p.hora}</p></div>
     <dl><dt>Cultura y tradición</dt><dd>${p.cultura}</dd><dt>Gastronomía</dt><dd>${p.sabor}</dd><dt>Experiencia propuesta</dt><dd>${p.actividad}</dd></dl>`;
 }
-document.querySelectorAll(".punto").forEach(g => {
-  const ir = () => { verParada(+g.dataset.parada); $("#ruta").scrollIntoView(); };
-  g.onclick = ir;
-  g.onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); ir(); } };
-});
 verParada(0);
 
 // Paquetes y formulario

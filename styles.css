@@ -109,3 +109,5 @@ dialog::backdrop{background:#0e3563cc}
 .puntos button[aria-current=true]::after{background:var(--tule);transform:scale(1.35)}
 footer{align-items:center}
 @media(prefers-reduced-motion:no-preference){.pista{scroll-behavior:smooth}}
+.mapa{margin-top:2rem;display:grid;gap:1rem;justify-items:start}
+.mapa iframe{width:100%;height:clamp(280px,50vh,440px);border:0;border-radius:20px;background:var(--agua)}
