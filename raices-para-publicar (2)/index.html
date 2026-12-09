@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raíces de Jalisco | Ribera de Cajititlán</title>
+<meta name="description" content="Turismo sustentable en comunidades de Jalisco. Ruta Ribera de Cajititlán.">
+<meta name="theme-color" content="#0e3563">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="#inicio"><img src="icons/emblema.webp" alt="" height="40">Raíces de Jalisco</a>
+  <nav aria-label="Secciones">
+    <a href="#ruta">La ruta</a>
+    <a href="#paquetes">Paquetes</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#reservar">Reservar</a>
+  </nav>
+  <button id="instalar" class="btn chico">Instalar app</button>
+</header>
+
+<main id="inicio">
+  <section class="portada">
+    <div class="portada-texto">
+      <h1>El camino largo a Cajititlán</h1>
+      <p>Tres comunidades a la orilla de una laguna. Conoce primero a las vecinas y llega al pueblo más visitado con otra mirada.</p>
+      <div class="acciones">
+        <a class="btn" href="#ruta">Ver la ruta</a>
+        <a class="btn linea" href="#reservar">Solicitar fecha</a>
+      </div>
+    </div>
+    <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Lugares de la ruta">
+      <div class="pista" tabindex="0"></div>
+      <button type="button" class="flecha ant" aria-label="Foto anterior">&#8249;</button>
+      <button type="button" class="flecha sig" aria-label="Foto siguiente">&#8250;</button>
+      <div class="puntos"></div>
+    </div>
+  </section>
+
+  <section id="ruta" class="bloque">
+    <h2>Ruta Ribera de Cajititlán</h2>
+    <p class="intro">El orden importa: el destino conocido es el cierre, no la única parada.</p>
+        <figure class="laguna">
+      <svg viewBox="0 0 520 420" role="group" aria-label="Esquema de la ruta en tres paradas">
+        <path class="agua" d="M62 214C70 140 160 120 240 138C330 158 420 104 468 168C514 232 440 316 340 306C262 298 214 346 138 318C84 298 56 262 62 214Z"/>
+        <path class="onda" d="M150 210q18-10 36 0t36 0t36 0M250 250q18-10 36 0t36 0t36 0M200 178q18-10 36 0t36 0"/>
+        <path class="camino" d="M92 172C70 262 112 336 214 344C330 354 468 290 438 150"/>
+        <g class="punto" data-parada="0" tabindex="0" role="button" aria-label="Parada 1: Cuexcomatitlán"><circle cx="92" cy="172" r="22"/><text x="92" y="178">1</text></g>
+        <g class="punto" data-parada="1" tabindex="0" role="button" aria-label="Parada 2: San Miguel Cuyutlán"><circle cx="214" cy="344" r="22"/><text x="214" y="350">2</text></g>
+        <g class="punto" data-parada="2" tabindex="0" role="button" aria-label="Parada 3: Cajititlán"><circle cx="438" cy="150" r="22"/><text x="438" y="156">3</text></g>
+        <text class="nombre" x="40" y="128">Cuexcomatitlán</text>
+        <text class="nombre" x="130" y="396">San Miguel Cuyutlán</text>
+        <text class="nombre" x="372" y="108">Cajititlán</text>
+      </svg>
+      <figcaption>Esquema ilustrativo, no está a escala. Toca un número.</figcaption>
+    </figure>
+    <div class="pestanas" role="tablist" aria-label="Paradas de la ruta"></div>
+    <article id="parada" class="parada" role="tabpanel" aria-live="polite"></article>
+  </section>
+
+  <section id="paquetes" class="bloque">
+    <h2>Elige cómo recorrerla</h2>
+    <p class="intro">Precios por persona de ejemplo, para fines de demostración.</p>
+    <div class="paquetes"></div>
+  </section>
+
+  <section id="nosotros" class="franja">
+    <div class="bloque">
+      <h2>Turismo que deja algo en el pueblo</h2>
+      <p class="intro">Raíces de Jalisco diseña y comercializa experiencias sustentables en comunidades de Jalisco que aún no son tan conocidas.</p>
+      <div class="tres">
+        <div><h3>Economía local</h3><p>Talleres, cocinas y guías de la propia comunidad forman parte del recorrido.</p></div>
+        <div><h3>Grupos pequeños</h3><p>Visitas tranquilas que respetan los tiempos y espacios de quienes viven ahí.</p></div>
+        <div><h3>Cuidado de la laguna</h3><p>Lleva tu termo, evita desechables y regresa con tu basura.</p></div>
+      </div>
+      <h3 class="canales-titulo">Cómo vendemos</h3>
+      <p class="intro">Primero ofrecemos los lugares a agencias de viajes. Los que no se venden por ese canal quedan disponibles directo para el viajero, así todos tienen acceso a una experiencia auténtica y bien organizada.</p>
+    </div>
+  </section>
+
+  <section id="reservar" class="bloque reservar">
+    <div>
+      <h2>Solicita tu fecha</h2>
+      <p class="intro">Esta es una demostración: no se envía ni se cobra nada. Tu solicitud se guarda solo en este dispositivo.</p>
+      <div id="guardadas"></div>
+    </div>
+    <form id="form">
+      <fieldset class="tipo">
+        <legend>¿Quién reserva?</legend>
+        <label><input type="radio" name="tipo" value="Viajero" checked><span>Viajero</span></label>
+        <label><input type="radio" name="tipo" value="Agencia"><span>Agencia</span></label>
+      </fieldset>
+      <label id="campoAgencia" hidden>Nombre de la agencia<input name="agencia" autocomplete="organization"></label>
+      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+      <label>Paquete<select name="paquete"></select></label>
+      <div class="dos">
+        <label>Fecha<input name="fecha" type="date" required></label>
+        <label>Personas<input name="personas" type="number" min="1" max="20" value="2" required></label>
+      </div>
+      <p id="aviso" class="aviso" hidden>Del 30 de diciembre al 8 de enero Cajititlán celebra a los Reyes Magos y recibe multitudes. El recorrido puede cambiar.</p>
+      <output id="total"></output>
+      <button class="btn">Guardar solicitud</button>
+      <p id="ok" class="ok" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <img src="icons/logo.webp" alt="Raíces de Jalisco Tours. Conecta, descubre, vive" width="200">
+  <span>Tlajomulco de Zúñiga, Jalisco. Sitio demostrativo.</span>
+</footer>
+
+<dialog id="ayuda">
+  <h3>Instalar la app</h3>
+  <p><b>iPhone o iPad (Safari):</b> botón Compartir y luego “Agregar a inicio”.</p>
+  <p><b>Android (Chrome):</b> menú de tres puntos y luego “Instalar app”.</p>
+  <p><b>Computadora (Chrome o Edge):</b> icono de instalar en la barra de direcciones.</p>
+  <form method="dialog"><button class="btn">Entendido</button></form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
